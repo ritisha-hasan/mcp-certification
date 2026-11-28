@@ -1,10 +1,10 @@
-from dataclasses import Field
+from pydantic import Field
 
 #import MCP SDK: provides SDKs for building servers and clients in a variety of languages
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 #creates an instance of the FastMCP class, which is used to create a server that can handle requests from clients. The server is named "DocumentMCP" and the log level is set to "ERROR", which means that only error messages will be logged.
-mcp = FastMCP("DocumentMCP", log_level="ERROR")
+mcp = MCPServer("DocumentMCP")
 
 #Initialize an empty dictionary to store documents
 docs = {

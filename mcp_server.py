@@ -1,3 +1,5 @@
+from dataclasses import Field
+
 #import MCP SDK: provides SDKs for building servers and clients in a variety of languages
 from mcp.server.fastmcp import FastMCP
 
@@ -14,7 +16,21 @@ docs = {
     "specs.txt": "This is a specs document."
 }
 
-#TODO: write a tool to read a doc
+#TODO: write a tool to read doc content
+@mcp.tool(
+    name="read_doc_content",
+    description="Read the content of a document by its ID and return it as a string."
+)
+def read_doc_content(
+    doc_id: str = Field(description="The ID of the document to read.")
+):
+    if doc_id not in docs:
+        raise ValueError(f"Document with ID '{doc_id}' not found.")
+
+    #else, return the content of the document
+    return docs[doc_id]
+
+
 #TODO: write a tool to edit a doc
 #TODO: write a tool to return all doc ids
 #TODO: write a resource to return the content of a particular doc

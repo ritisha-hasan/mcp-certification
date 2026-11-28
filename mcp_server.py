@@ -32,6 +32,21 @@ def read_doc_content(
 
 
 #TODO: write a tool to edit a doc
+@mcp.tool(
+    name="edit_doc_content",
+    description="Edit the content of a document by replacing a string in the document's content with a new string."
+)
+def edit_doc_content(
+    doc_id: str = Field(description="The ID of the document that is going to be edited."),
+    old_content: str = Field(description="The content to be replaced in the document, including whitespace and punctuation."),
+    new_content: str = Field(description="The new content to be inserted in the document in place of the old content.")
+):
+    if doc_id not in docs:
+        raise ValueError(f"Document with ID '{doc_id}' not found.")
+
+    #else, update the content of the document
+    docs[doc_id] = docs[doc_id].replace(old_content, new_content)     
+
 #TODO: write a tool to return all doc ids
 #TODO: write a resource to return the content of a particular doc
 #TODO: write a prompt to rewrite a doc in markdown format
